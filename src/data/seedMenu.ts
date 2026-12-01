@@ -14,6 +14,7 @@ export const IMAGES = {
   familyBucket: '/src/assets/images/promo_family_bucket_1796166332176.jpg',
   diningPrep: '/src/assets/images/gallery_dining_prep_1796166332463.jpg',
   originalMenuBoard: '/assets/aistudio/image_ce4bd044.png',
+  officialLogo: '/assets/aistudio/859244429_17982632111919105_5927268824745470967_n_485aea45.jpg',
 };
 
 export const INITIAL_CATEGORIES: CategoryItem[] = [

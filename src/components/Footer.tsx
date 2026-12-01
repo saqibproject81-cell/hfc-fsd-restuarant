@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUp, Instagram, Facebook, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { buildGoogleMapsDirectionsUrl, buildWhatsAppUrl } from '../lib/formatters';
+import { IMAGES } from '../data/seedMenu';
 
 export const Footer: React.FC = () => {
   const { navigate, settings } = useStore();
@@ -25,32 +26,13 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
             {/* Brand Column */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="flex items-center gap-3">
-                <svg
-                  width="36"
-                  height="36"
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <rect width="36" height="36" rx="8" fill="#D7192D" />
-                  <path
-                    d="M10 10V26M26 10V26M10 18H26"
-                    stroke="#FFF8ED"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="18" cy="10" r="2.2" fill="#D6A64A" />
-                </svg>
-                <div>
-                  <span className="font-display text-2xl font-bold tracking-wider uppercase text-white block leading-none">
-                    HFC
-                  </span>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-[#D6A64A]">
-                    Halal Fried Chicks · Faisalabad
-                  </span>
-                </div>
+              <div className="flex items-center">
+                <img
+                  src={IMAGES.officialLogo}
+                  alt="HFC — Halal Fried Chicks Faisalabad Gulberg"
+                  referrerPolicy="no-referrer"
+                  className="h-16 w-auto rounded-xl bg-white px-2 py-1 object-contain shrink-0 shadow-md"
+                />
               </div>
               <p className="text-sm text-[#FFF8ED]/70 leading-relaxed max-w-sm">
                 This is not just fast food. This is the HFC experience. Freshly prepared 100% halal fried chicken, crunchy zinger burgers, stone-baked pizzas, and family sharing deals in Faisalabad.

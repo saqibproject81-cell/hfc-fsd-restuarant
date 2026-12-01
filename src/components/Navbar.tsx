@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { IMAGES } from '../data/seedMenu';
 
 export const Navbar: React.FC = () => {
   const {
@@ -60,34 +61,19 @@ export const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Official Brand Logo */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A64A] rounded"
+            className="flex items-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A64A] rounded-lg"
             aria-label="HFC Halal Fried Chicks Faisalabad Home"
           >
-            <svg
-              width="34"
-              height="34"
-              viewBox="0 0 36 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <rect width="36" height="36" rx="8" fill="#D7192D" />
-              <path
-                d="M10 10V26M26 10V26M10 18H26"
-                stroke="#FFF8ED"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-              <circle cx="18" cy="10" r="2.2" fill="#D6A64A" />
-            </svg>
-            <span className="font-display text-2xl font-bold tracking-wider uppercase text-white">
-              HFC
-            </span>
+            <img
+              src={IMAGES.officialLogo}
+              alt="HFC — Halal Fried Chicks Faisalabad Gulberg"
+              referrerPolicy="no-referrer"
+              className="h-11 w-auto rounded-lg bg-white px-1.5 py-0.5 object-contain shrink-0 shadow-sm"
+            />
           </button>
 
           {/* Zone 2: Single-line Navigation Links */}
