@@ -1,0 +1,8 @@
+{
+  "name": "HFC — Halal Fried Chicks Faisalabad",
+  "description": "Official restaurant website and online ordering experience for HFC — Halal Fried Chicks in Faisalabad. Explore crispy fried chicken, zinger burgers, stone-baked pizzas, 20 signature deals, and table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var ownDesc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (!ownDesc && typeof window.fetch === 'function') {
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              writable: true,
+              value: window.fetch.bind(window),
+            });
+          } else if (ownDesc && ownDesc.configurable && ownDesc.get && !ownDesc.set) {
+            var currentFetch = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function () {
+                return currentFetch;
+              },
+              set: function (nextFetch) {
+                if (typeof nextFetch === 'function') {
+                  currentFetch = nextFetch;
+                }
+              },
+            });
+          }
+        } catch (_e) {}
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (
+              event &&
+              typeof event.filename === 'string' &&
+              (event.filename.indexOf('chrome-extension://') === 0 ||
+                event.filename.indexOf('moz-extension://') === 0)
+            ) {
+              event.preventDefault();
+            }
+          },
+          true,
+        );
+      })();
+    </script>
+    <title>HFC — Halal Fried Chicks Faisalabad | Crispy Chicken, Burgers & Pizza</title>
+    <meta
+      name="description"
+      content="Order crispy 100% halal fried chicken, zinger burgers, freshly baked pizzas, and family deals from HFC Faisalabad on Gulberg Thana Road, or reserve a table online."
+    />
+    <meta
+      name="keywords"
+      content="Halal Fried Chicken Faisalabad, HFC Faisalabad, Fried Chicken in Faisalabad, Best Burgers in Faisalabad, Pizza in Faisalabad, HFC Gulberg Thana Road"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HFC — Halal Fried Chicks Faisalabad" />
+    <meta property="og:title" content="HFC — Halal Fried Chicks Faisalabad | Crispy Chicken, Burgers & Pizza" />
+    <meta
+      property="og:description"
+      content="Freshly prepared 100% halal fried chicken, zinger burgers, pizzas, and 20 signature deals in Faisalabad. Order online or reserve your table."
+    />
+    <meta property="og:image" content="/src/assets/images/hero_hfc_feast_1796166329145.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HFC — Halal Fried Chicks Faisalabad" />
+    <meta
+      name="twitter:description"
+      content="Crispy halal fried chicken, zinger burgers, pizzas, and family deals at 306-A Gulberg Thana Road, Faisalabad."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "HFC — Halal Fried Chicks Faisalabad",
+        "image": "/src/assets/images/hero_hfc_feast_1796166329145.jpg",
+        "telephone": "+92-311-1000551",
+        "servesCuisine": ["Halal", "Fried Chicken", "Burgers", "Pizza"],
+        "priceRange": "PKR 300 - PKR 3200",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "306-A, Gulberg Thana Road, near National Hospital, Jinnah Colony",
+          "addressLocality": "Faisalabad",
+          "addressRegion": "Punjab",
+          "addressCountry": "PK"
+        },
+        "sameAs": [
+          "https://www.instagram.com/hfcfaisalabad/",
+          "https://www.facebook.com/p/HFC-Faisalabad-61595719921684/"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#FFF8ED] text-[#151515] antialiased selection:bg-[#D7192D] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

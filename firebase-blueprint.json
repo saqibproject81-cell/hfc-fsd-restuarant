@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "HFC Faisalabad menu item including deals, fried chicken, burgers, pizzas, wings, nuggets, sides, and drinks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": ["Chicken Deals", "Fried Chicken", "Burgers", "Pizza", "Wings", "Nuggets", "Sides", "Drinks"]
+        },
+        "description": { "type": "string", "maxLength": 500 },
+        "basePrice": { "type": "number" },
+        "sizes": { "type": "array" },
+        "crustOptions": { "type": "array" },
+        "extraToppings": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "dealNumber": { "type": "number" },
+        "isBestseller": { "type": "boolean" },
+        "isAvailable": { "type": "boolean" },
+        "needsAdminVerification": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "description", "basePrice", "isBestseller", "isAvailable", "sortOrder", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Menu category metadata and showcase imagery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "slug", "description", "imageUrl", "sortOrder", "isActive"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order document containing contact and delivery details.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "whatsapp": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "orderType": { "type": "string", "enum": ["Pickup", "Delivery"] },
+        "deliveryAddress": { "type": "string", "maxLength": 350 },
+        "specialInstructions": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array" },
+        "itemCount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery", "Cash at Pickup"] },
+        "status": {
+          "type": "string",
+          "enum": ["Order received", "Confirmed", "Preparing", "Ready for pickup", "Out for delivery", "Completed", "Cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "phone", "whatsapp", "orderType", "items", "itemCount", "subtotal", "deliveryFee", "totalPrice", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "OrderStatusPublic": {
+      "title": "OrderStatusPublic",
+      "description": "Non-PII public order tracking snapshot keyed by orderNumber.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": ["Order received", "Confirmed", "Preparing", "Ready for pickup", "Out for delivery", "Completed", "Cancelled"]
+        },
+        "orderType": { "type": "string", "enum": ["Pickup", "Delivery"] },
+        "itemCount": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "status", "orderType", "itemCount", "totalPrice", "createdAt", "updatedAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Private customer table reservation record.",
+      "type": "object",
+      "properties": {
+        "bookingRef": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slotKey": { "type": "string", "minLength": 10, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "whatsapp": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "guests": { "type": "number" },
+        "seatingPreference": { "type": "string", "maxLength": 80 },
+        "specialRequests": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Rejected", "Cancelled", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingRef", "slotKey", "customerName", "phone", "whatsapp", "date", "timeSlot", "guests", "status", "createdAt", "updatedAt"]
+    },
+    "ReservationStatusPublic": {
+      "title": "ReservationStatusPublic",
+      "description": "Non-PII booking lookup record keyed by bookingRef.",
+      "type": "object",
+      "properties": {
+        "bookingRef": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "guests": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Rejected", "Cancelled", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingRef", "date", "timeSlot", "guests", "status", "createdAt", "updatedAt"]
+    },
+    "ReservationSlot": {
+      "title": "ReservationSlot",
+      "description": "Non-PII capacity ledger for a specific date and time slot.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "bookedGuests": { "type": "number" },
+        "reservationCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "timeSlot", "bookedGuests", "reservationCount", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with isolated non-privileged role field.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted administrator lookup document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Global restaurant configuration, content, hours, capacity, and gallery.",
+      "type": "object",
+      "properties": {
+        "announcementText": { "type": "string", "maxLength": 180 },
+        "promoAnnouncementText": { "type": "string", "maxLength": 180 },
+        "heroEyebrow": { "type": "string", "maxLength": 120 },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroDescription": { "type": "string", "maxLength": 400 },
+        "promoBannerHeadline": { "type": "string", "maxLength": 160 },
+        "promoBannerSubtext": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 250 },
+        "instagramUrl": { "type": "string", "maxLength": 250 },
+        "facebookUrl": { "type": "string", "maxLength": 250 },
+        "openingHoursConfirmed": { "type": "boolean" },
+        "openingHoursLabel": { "type": "string", "maxLength": 200 },
+        "deliveryFee": { "type": "number" },
+        "onlinePaymentEnabled": { "type": "boolean" },
+        "bookingEnabled": { "type": "boolean" },
+        "bookingCapacityPerSlot": { "type": "number" },
+        "bookingTimeSlots": { "type": "array" },
+        "seatingOptions": { "type": "array" },
+        "galleryItems": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementText", "heroHeadline", "phone", "whatsappNumber", "address", "openingHoursConfirmed", "deliveryFee", "bookingEnabled", "bookingCapacityPerSlot", "bookingTimeSlots", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Promotional campaign or featured deal banner managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subtitle", "ctaLabel", "isActive", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Administrator-managed customer review or verified placeholder slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sourceLabel": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "isPlaceholder": { "type": "boolean" },
+        "isVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorName", "sourceLabel", "rating", "comment", "isPlaceholder", "isVisible", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable menu catalog items editable only by admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable menu categories editable only by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders with PII restricted to owner or admin."
+    },
+    "/order_status_public/{orderNumber}": {
+      "schema": { "$ref": "#/entities/OrderStatusPublic" },
+      "description": "Non-PII public lookup record for order tracking by exact orderNumber."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Private table reservations with PII restricted to owner or admin."
+    },
+    "/reservation_status_public/{bookingRef}": {
+      "schema": { "$ref": "#/entities/ReservationStatusPublic" },
+      "description": "Non-PII booking status lookup record keyed by bookingRef."
+    },
+    "/reservation_slots/{slotKey}": {
+      "schema": { "$ref": "#/entities/ReservationSlot" },
+      "description": "Non-PII capacity ledger preventing double-booking or over-capacity slots."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles isolated per user and admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role grant markers managed exclusively by existing admins."
+    },
+    "/restaurant_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/RestaurantSettings" },
+      "description": "Global HFC Faisalabad restaurant configuration and content."
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Promotional banners and offers managed by admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Admin-managed customer reviews and placeholder verification entries."
+    }
+  }
+}
