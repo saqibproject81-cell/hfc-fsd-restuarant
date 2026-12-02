@@ -61,11 +61,11 @@ export const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-          {/* Zone 1: Official Brand Logo */}
+          {/* Zone 1: Official Brand Logo & Title */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="flex items-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A64A] rounded-lg"
+            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A64A] rounded-lg"
             aria-label="HFC Halal Fried Chicks Faisalabad Home"
           >
             <img
@@ -74,6 +74,14 @@ export const Navbar: React.FC = () => {
               referrerPolicy="no-referrer"
               className="h-11 w-auto rounded-lg bg-white px-1.5 py-0.5 object-contain shrink-0 shadow-sm"
             />
+            <span className="flex flex-col text-left leading-none">
+              <span className="font-display text-xl sm:text-2xl font-bold tracking-wider uppercase text-white leading-none">
+                HFC
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D6A64A] mt-0.5 leading-none">
+                Halal Fried Chicks
+              </span>
+            </span>
           </button>
 
           {/* Zone 2: Single-line Navigation Links */}

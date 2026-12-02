@@ -17,6 +17,7 @@ import {
 } from 'firebase/firestore';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import {
+  IMAGES,
   INITIAL_CATEGORIES,
   INITIAL_PRODUCTS,
   INITIAL_PROMOTIONS,
@@ -44,6 +45,10 @@ function sanitizeId(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128);
 }
 
+const DEFAULT_PRODUCT_IMAGE_BY_ID = new Map(
+  INITIAL_PRODUCTS.map((p) => [p.id, p.imageUrl]),
+);
+
 // --- PUBLIC READ LISTENERS ---
 export function subscribeProducts(
   onData: (products: Product[]) => void,
@@ -59,7 +64,15 @@ export function subscribeProducts(
         return;
       }
       const items = snapshot.docs
-        .map((d) => ({ ...(d.data() as Product), id: d.id }))
+        .map((d) => {
+          const data = d.data() as Product;
+          const mappedDefault = DEFAULT_PRODUCT_IMAGE_BY_ID.get(d.id);
+          const resolvedImageUrl =
+            mappedDefault && (!data.imageUrl || data.imageUrl === IMAGES.chickenPizza)
+              ? mappedDefault
+              : data.imageUrl || mappedDefault;
+          return { ...data, id: d.id, imageUrl: resolvedImageUrl };
+        })
         .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
       onData(items);
     },

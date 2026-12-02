@@ -83,22 +83,41 @@ export const HomePage: React.FC = () => {
 
   return (
     <main className="overflow-x-hidden">
-      {/* 1. HERO SECTION */}
-      <section className="relative bg-[#151515] text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Hero Left Copy */}
+      {/* 1. HERO SECTION (Full-Bleed Background Photography) */}
+      <section className="relative bg-[#14090A] text-white overflow-hidden min-h-[600px] sm:min-h-[660px] lg:min-h-[730px] flex items-center">
+        {/* Full-Bleed Gourmet Background Image */}
+        <div className="absolute inset-0 pointer-events-none select-none">
+          <ResilientImage
+            src={IMAGES.heroBackdrop}
+            alt="Burgers, Stone-Baked Pizza, Golden Fries, and Crispy Halal Fried Chicken at HFC Faisalabad"
+            loading="eager"
+            className="w-full h-full object-cover object-[72%_58%] sm:object-[62%_55%] lg:object-center brightness-[1.04] saturate-[1.08]"
+          />
+          {/* Targeted Left & Top Contrast Scrims — Keeps Food Vivid & Glowing on Right/Lower Frame */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#14090A]/92 via-[#14090A]/62 via-45% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#14090A]/55 via-transparent via-35% to-[#14090A]/55" />
+        </div>
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            {/* Hero Foreground Copy */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-6 flex flex-col justify-center"
+              transition={{ duration: 0.45 }}
+              className="max-w-xl"
             >
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D6A64A] mb-4">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D6A64A] mb-3 drop-shadow-sm">
                 {settings.heroEyebrow}
               </p>
 
-              <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-balance mb-6">
+              <p className="text-sm sm:text-base font-semibold tracking-wide text-[#FFF8ED] mb-4 drop-shadow-sm">
+                Burgers <span className="text-[#D6A64A] mx-1.5" aria-hidden="true">•</span> Pizza{' '}
+                <span className="text-[#D6A64A] mx-1.5" aria-hidden="true">•</span> Fries{' '}
+                <span className="text-[#D6A64A] mx-1.5" aria-hidden="true">•</span> Fried Chicken
+              </p>
+
+              <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-balance mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
                 {heroHeadlineLines.map((line, idx) => {
                   const isLast = idx === heroHeadlineLines.length - 1;
                   return (
@@ -112,7 +131,7 @@ export const HomePage: React.FC = () => {
                 })}
               </h1>
 
-              <p className="text-base sm:text-lg text-[#FFF8ED]/80 leading-relaxed max-w-xl mb-8">
+              <p className="text-base sm:text-lg text-[#FFF8ED]/95 leading-relaxed max-w-lg mb-8 drop-shadow-sm">
                 {settings.heroDescription}
               </p>
 
@@ -120,7 +139,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('menu', { category: 'All' })}
-                  className="px-7 py-4 rounded-xl bg-[#D7192D] hover:bg-[#850F19] text-white font-bold text-sm uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="px-7 py-4 rounded-xl bg-[#D7192D] hover:bg-[#850F19] text-white font-bold text-sm uppercase tracking-wider inline-flex items-center gap-2 shadow-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>ORDER NOW</span>
                   <ArrowRight className="w-4 h-4" />
@@ -128,21 +147,21 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('deals', { category: 'Chicken Deals' })}
-                  className="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm uppercase tracking-wider transition-colors cursor-pointer"
+                  className="px-7 py-4 rounded-xl bg-[#151515]/80 hover:bg-[#151515]/95 backdrop-blur-md border border-white/25 text-white font-bold text-sm uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   EXPLORE OUR MENU
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('reserve')}
-                  className="px-5 py-4 rounded-xl text-[#D6A64A] hover:text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="px-5 py-4 rounded-xl text-[#D6A64A] hover:text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 drop-shadow-sm"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Reserve a Table</span>
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#FFF8ED]/70 border-t border-white/10 pt-5">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#FFF8ED]/85 border-t border-white/15 pt-5">
                 <span>100% Halal Certified</span>
                 <span aria-hidden="true">·</span>
                 <span>Freshly Prepared Daily</span>
@@ -151,52 +170,28 @@ export const HomePage: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Hero Right Photography */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-6 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[520px] rounded-2xl overflow-hidden shadow-2xl border border-white/10"
-            >
-              <ResilientImage
-                src={IMAGES.heroFeast}
-                alt="Crispy halal fried chicken, sesame zinger burger, and golden fries at HFC Faisalabad"
-                loading="eager"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15 pointer-events-none" />
-
-              {/* Editorial Floating Highlights */}
-              <div className="absolute top-4 right-4 bg-[#151515]/90 border border-white/15 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#D6A64A]">
-                100% Halal · Freshly Prepared
-              </div>
-
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[11px] uppercase tracking-widest text-[#D6A64A] font-semibold">
-                    Customer Favorites
-                  </p>
-                  <p className="font-display text-xl sm:text-2xl font-bold text-white uppercase">
-                    Crispy Chicken, Zinger & Stone-Baked Pizza
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('menu', { category: 'Chicken Deals' })}
-                  className="shrink-0 px-4 py-2.5 rounded-lg bg-[#D7192D] hover:bg-[#850F19] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
-                >
-                  20 Deals
-                </button>
-              </div>
-            </motion.div>
+            {/* Subtle Bottom-Right Quick Deal Action over Background */}
+            <div className="hidden lg:flex flex-col items-end gap-3 text-right shrink-0">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#D6A64A] font-semibold drop-shadow-sm">
+                Faisalabad Favorites
+              </p>
+              <button
+                type="button"
+                onClick={() => navigate('deals', { category: 'Chicken Deals' })}
+                className="px-5 py-3 rounded-xl bg-[#151515]/80 hover:bg-[#D7192D] backdrop-blur-md border border-white/25 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <span>View All 20 HFC Deals</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Subtle Scroll Indicator */}
-          <div className="hidden lg:flex justify-center mt-8">
+          <div className="hidden lg:flex justify-center mt-10">
             <a
               href="#explore-categories"
               aria-label="Scroll to explore menu"
-              className="inline-flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.2em] text-[#FFF8ED]/50 hover:text-[#D6A64A] transition-colors"
+              className="inline-flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.2em] text-[#FFF8ED]/70 hover:text-[#D6A64A] transition-colors"
             >
               <span>Scroll</span>
               <ChevronDown className="w-4 h-4 animate-bounce" />

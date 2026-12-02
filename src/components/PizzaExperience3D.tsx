@@ -664,7 +664,7 @@ export const PizzaExperience3D: React.FC = () => {
           {reducedMotion || webglUnavailable ? (
             <div className="w-full h-full relative flex items-center justify-center p-6">
               <ResilientImage
-                src={IMAGES.chickenPizza}
+                src={activePizza?.imageUrl || IMAGES.chickenPizza}
                 alt={activePizza?.name || 'HFC Stone-Baked Chicken Pizza'}
                 className="w-full max-w-md h-full object-cover rounded-xl shadow-2xl"
               />
@@ -675,16 +675,25 @@ export const PizzaExperience3D: React.FC = () => {
 
           {/* Top-Left Selected Flavor Readout (Minimal, Non-Obstructing) */}
           {activePizza && (
-            <div className="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 z-10">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#D6A64A] font-semibold">
-                Now Previewing
-              </p>
-              <p className="font-display text-xl sm:text-2xl font-bold text-white uppercase">
-                {activePizza.name.replace(' Pizza', '')}
-              </p>
-              <p className="text-xs text-[#FFF8ED]/70 max-w-xs hidden sm:block mt-0.5">
-                {activePizza.description}
-              </p>
+            <div className="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 z-10 flex items-start gap-3">
+              <div className="hidden sm:block w-14 h-14 rounded-xl overflow-hidden border border-white/20 shadow-lg shrink-0 bg-[#151515]">
+                <ResilientImage
+                  src={activePizza.imageUrl || IMAGES.chickenPizza}
+                  alt={activePizza.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#D6A64A] font-semibold">
+                  Now Previewing
+                </p>
+                <p className="font-display text-xl sm:text-2xl font-bold text-white uppercase leading-tight">
+                  {activePizza.name.replace(' Pizza', '')}
+                </p>
+                <p className="text-xs text-[#FFF8ED]/70 max-w-xs hidden sm:block mt-0.5">
+                  {activePizza.description}
+                </p>
+              </div>
             </div>
           )}
 
@@ -741,18 +750,27 @@ export const PizzaExperience3D: React.FC = () => {
                       key={pizza.id}
                       type="button"
                       onClick={() => setSelectedPizzaId(pizza.id)}
-                      className={`px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`p-2 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
                         isSelected
                           ? 'bg-[#D7192D] border-[#D7192D] text-white shadow-md'
                           : 'bg-[#151515] border-white/10 text-[#FFF8ED]/85 hover:border-[#D6A64A]'
                       }`}
                     >
-                      <span className="block text-xs font-bold leading-tight truncate">
-                        {shortName}
-                      </span>
-                      <span className="block text-[11px] opacity-80 tabular-nums mt-1">
-                        From {formatPKR(pizza.sizes?.[0]?.price || pizza.basePrice)}
-                      </span>
+                      <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-black/40 border border-white/10">
+                        <ResilientImage
+                          src={pizza.imageUrl || IMAGES.chickenPizza}
+                          alt={pizza.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-xs font-bold leading-tight truncate">
+                          {shortName}
+                        </span>
+                        <span className="block text-[11px] opacity-80 tabular-nums mt-0.5">
+                          From {formatPKR(pizza.sizes?.[0]?.price || pizza.basePrice)}
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
